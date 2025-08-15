@@ -1,0 +1,26 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: price-analyzer
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: price-tracker-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
+  datasource:
+    url: jdbc:postgresql://localhost:6432/pricetracker
+    username: user
+    password: 1234
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
